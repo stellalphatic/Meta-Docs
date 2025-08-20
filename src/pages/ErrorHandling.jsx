@@ -218,5 +218,4 @@ const ErrorHandling = () => {
     </div>
   )
 }
-
 export default ErrorHandling
