@@ -4,43 +4,58 @@ import { Search, Sun, Moon, Menu, X } from "lucide-react"
 const Header = ({ theme, toggleTheme, sidebarOpen, setSidebarOpen }) => {
   return (
     <header className="header">
-      <div className="flex items-center space-x-4">
+      <div className="header-left">
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="md:hidden p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
+          className="md:hidden theme-toggle"
+          aria-label="Toggle sidebar"
         >
           {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center">
-            <span className="text-white font-bold text-sm">M</span>
+        <div className="logo-section">
+          <div className="logo-icon">
+            <img
+              src="/MetaPresence.png"
+              alt="MetaPresence"
+              width="35"
+              height="35"
+              onError={(e) => {
+                e.target.style.display = "none"
+                e.target.nextSibling.style.display = "block"
+              }}
+            />
+            <span style={{ display: "none" }}>M</span>
           </div>
-          <div>
-            <h1 className="font-bold text-lg gradient-text">MetaPresence</h1>
-            <p className="text-xs opacity-70">API Documentation</p>
+          <div className="logo-text">
+            <h1 className="logo-title gradient-text">MetaPresence</h1>
+            <p className="logo-subtitle">API Documentation</p>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center space-x-4">
-        <div className="relative hidden md:block">
-          <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 opacity-50" />
-          <input
-            type="text"
-            placeholder="Search docs..."
-            className="pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:ring-2 focus:ring-pink-500"
-          />
+      <div className="header-center">
+        <div className="search-container">
+          <Search size={16} className="search-icon" />
+          <input type="text" placeholder="Search docs..." className="search-input" aria-label="Search documentation" />
         </div>
+      </div>
 
+      <div className="header-right">
         <button
           onClick={toggleTheme}
-          className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+          className="theme-toggle"
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
         >
           {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
         </button>
 
-        <a href="https://metapresence.my" className="gradient-button text-sm">
+        <a
+          href="https://metapresence.my"
+          className="gradient-button get-started-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Get Started
         </a>
       </div>

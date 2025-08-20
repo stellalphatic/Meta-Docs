@@ -33,26 +33,43 @@ const Sidebar = ({ theme, sidebarOpen, setSidebarOpen }) => {
     },
   ]
 
+  const handleOverlayClick = (e) => {
+    if (e.target === e.currentTarget && sidebarOpen) {
+      setSidebarOpen(false)
+    }
+  }
+
   return (
-    <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-      {navSections.map((section, index) => (
-        <div key={index} className="nav-section">
-          <div className="nav-section-title">{section.title}</div>
-          {section.items.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`nav-item ${location.pathname === item.path ? "active" : ""}`}
-              onClick={() => setSidebarOpen(false)}
-            >
-              <item.icon size={18} className="mr-3" />
-              <span className="flex-1">{item.label}</span>
-              {item.comingSoon && <span className="coming-soon">Coming Soon</span>}
-            </Link>
-          ))}
-        </div>
-      ))}
-    </aside>
+    <>
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden backdrop-blur-sm"
+          onClick={handleOverlayClick}
+          aria-label="Close sidebar"
+        />
+      )}
+
+      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+        {navSections.map((section, index) => (
+          <div key={index} className="nav-section">
+            <div className="nav-section-title">{section.title}</div>
+            {section.items.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`nav-item ${location.pathname === item.path ? "active" : ""} ${item.comingSoon ? "coming-soon-item" : ""}`}
+                onClick={() => setSidebarOpen(false)}
+                aria-current={location.pathname === item.path ? "page" : undefined}
+              >
+                <item.icon size={18} className="nav-icon" />
+                <span className="nav-label">{item.label}</span>
+                {item.comingSoon && <span className="coming-soon-badge">Coming Soon</span>}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </aside>
+    </>
   )
 }
 
